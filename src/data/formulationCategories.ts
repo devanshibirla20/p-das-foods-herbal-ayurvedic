@@ -1,0 +1,16 @@
+export const formulationCategories = [
+  { en: 'Bhasma & Pishti', hi: 'भस्म एवं पिष्टी' },
+  { en: 'Kupipakva Rasayan', hi: 'कूपीपक्व रसायन' },
+  { en: 'Ras Rasayan', hi: 'रस रसायन' },
+  { en: 'Lauh & Mandur', hi: 'लौह एवं मण्डूर' },
+  { en: 'Vati & Gutika', hi: 'वटी एवं गुटिका' },
+  { en: 'Kshar', hi: 'क्षार' },
+  { en: 'Parpati', hi: 'पर्पटी' },
+  { en: 'Guggulu', hi: 'गुग्गुलु' },
+  { en: 'Churna', hi: 'चूर्ण' },
+  { en: 'Awaleha & Pak', hi: 'अवलेह एवं पाक' },
+  { en: 'Tail', hi: 'तैल' },
+  { en: 'Ghrit', hi: 'घृत' },
+  { en: 'Gold preparations', hi: 'स्वर्णयुक्त योग' },
+  { en: 'Patent medicines', hi: 'पेटेंट औषधियाँ' },
+]
