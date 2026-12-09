@@ -699,6 +699,8 @@ html[lang='hi'] .hero-art-caption { letter-spacing: .08em; }
 }
 
 @media (max-width: 600px) {
+  .scroll-progress { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
   #root::before { background: linear-gradient(125deg, #07090a, #0b100e 50%, #07090a); }
   #root::after,
   .hero-orb { display: none; }

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 
 export function ScrollEffects() {
   useEffect(() => {
+    if (window.matchMedia('(max-width: 600px)').matches) return
     let frame = 0
     const update = () => {
       cancelAnimationFrame(frame)
