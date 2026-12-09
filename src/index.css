@@ -212,6 +212,8 @@ button { font: inherit; }
 .orbit-b { width: 330px; height: 330px; border-style: dashed; opacity: .6; }
 .pdf-reader-wrap { margin-top: 20px; }
 .pdf-reader { max-width: 760px; margin: auto; overflow: hidden; border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); }
+.pdf-preview-prompt { min-height: 100px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 18px; }
+.pdf-preview-prompt p { margin: 0; color: var(--muted); font-size: 10px; }
 .pdf-reader-toolbar { min-height: 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 5px 12px; color: var(--muted); font-size: 9px; }
 .pdf-page-button { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; }
 .pdf-page-button:disabled { opacity: .4; cursor: not-allowed; }

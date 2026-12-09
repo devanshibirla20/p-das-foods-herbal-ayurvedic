@@ -8,7 +8,6 @@ const pdfPath = `${import.meta.env.BASE_URL}assets/price-list.pdf`
 
 export function PriceListDocument() {
   const { t } = useTranslation()
-  const rootRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [shouldLoad, setShouldLoad] = useState(false)
   const [document, setDocument] = useState<PDFDocumentProxy | null>(null)
@@ -16,19 +15,6 @@ export function PriceListDocument() {
   const [pageCount, setPageCount] = useState(0)
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    const node = rootRef.current
-    if (!node) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setShouldLoad(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '250px' })
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (!shouldLoad) return
@@ -98,8 +84,17 @@ export function PriceListDocument() {
     }
   }, [document, page])
 
+  if (!shouldLoad) {
+    return (
+      <div className="pdf-reader pdf-preview-prompt">
+        <p>{t('pdfPreviewPrompt')}</p>
+        <button className="button button-outline" type="button" onClick={() => setShouldLoad(true)}>{t('pdfLoadPreview')}</button>
+      </div>
+    )
+  }
+
   return (
-    <div ref={rootRef} className="pdf-reader">
+    <div className="pdf-reader">
       <div className="pdf-reader-toolbar">
         <button type="button" className="pdf-page-button" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || loading} aria-label={t('pdfPrevious')}>
           <ChevronLeft size={18} />
