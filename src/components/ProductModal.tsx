@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -39,10 +38,10 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
   if (!product) return null
   const language = i18n.resolvedLanguage === 'hi' ? 'hi' : 'en'
   return (
-    <motion.div className="modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} onMouseDown={(event) => {
+    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose()
     }}>
-      <motion.section ref={modalRef} className="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.22 }}>
+      <section ref={modalRef} className="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button ref={closeRef} type="button" className="modal-close icon-button" onClick={onClose} aria-label={t('menuClose')}><X size={20} /></button>
         <div className={`modal-product-art ${product.tone}`} aria-label={t('modalLabel')}>
           {product.image
@@ -59,7 +58,7 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
             <a className="button button-outline" href="tel:+919837403213">{t('call')}</a>
           </div>
         </div>
-      </motion.section>
-    </motion.div>
+      </section>
+    </div>
   )
 }
