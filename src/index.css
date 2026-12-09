@@ -699,12 +699,17 @@ html[lang='hi'] .hero-art-caption { letter-spacing: .08em; }
 }
 
 @media (max-width: 600px) {
-  #root::after { opacity: .2; animation: none; }
+  #root::before { background: linear-gradient(125deg, #07090a, #0b100e 50%, #07090a); }
+  #root::after,
+  .hero-orb { display: none; }
+  .site-header { background: var(--bg); backdrop-filter: none; }
+  .modal-backdrop { backdrop-filter: none; }
   .hero-section::before,
   .price-section::before,
   .enquiry-section::before {
     width: min(82vw, 430px);
-    filter: blur(72px);
+    filter: none;
+    opacity: .32;
     animation: none;
   }
   .hero-section::after {
@@ -736,6 +741,7 @@ html[lang='hi'] .hero-art-caption { letter-spacing: .08em; }
   .hero-art-glow {
     opacity: .72;
   }
+  .pdf-page { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
