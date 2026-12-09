@@ -63,9 +63,11 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <Suspense fallback={null}>
-        <ProductModal product={selectedProduct} onClose={closeProduct} />
-      </Suspense>
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <ProductModal product={selectedProduct} onClose={closeProduct} />
+        </Suspense>
+      )}
     </>
   )
 }

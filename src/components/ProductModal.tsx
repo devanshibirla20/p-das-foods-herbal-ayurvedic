@@ -1,46 +1,9 @@
-import { Canvas } from '@react-three/fiber'
-import { Float, OrbitControls, useTexture } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { Suspense, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DoubleSide, SRGBColorSpace } from 'three'
 import type { Product } from '../data/products'
 import { openWhatsApp } from '../lib/whatsapp'
-
-function ProductModel() {
-  return (
-    <Float speed={1.3} rotationIntensity={0.12} floatIntensity={0.25}>
-      <group rotation={[0.05, 0.2, 0]}>
-        <mesh position={[0, 0, 0]}>
-          <cylinderGeometry args={[0.43, 0.48, 1.2, 32]} />
-          <meshStandardMaterial color="#d9b26a" metalness={0.5} roughness={0.26} />
-        </mesh>
-        <mesh position={[0, 0.68, 0]}>
-          <cylinderGeometry args={[0.2, 0.22, 0.18, 24]} />
-          <meshStandardMaterial color="#202b24" metalness={0.15} roughness={0.45} />
-        </mesh>
-        <mesh position={[0, 0.82, 0]}>
-          <cylinderGeometry args={[0.19, 0.19, 0.15, 24]} />
-          <meshStandardMaterial color="#2ee6a8" metalness={0.3} roughness={0.3} />
-        </mesh>
-      </group>
-    </Float>
-  )
-}
-
-function ProductImageModel({ image }: { image: string }) {
-  const texture = useTexture(image)
-  texture.colorSpace = SRGBColorSpace
-  return (
-    <Float speed={1.2} rotationIntensity={0.2} floatIntensity={0.18}>
-      <mesh>
-        <planeGeometry args={[1.45, 2.25]} />
-        <meshBasicMaterial map={texture} side={DoubleSide} transparent alphaTest={0.02} />
-      </mesh>
-    </Float>
-  )
-}
 
 export function ProductModal({ product, onClose }: { product: Product | null; onClose: () => void }) {
   const { t, i18n } = useTranslation()
@@ -82,15 +45,9 @@ export function ProductModal({ product, onClose }: { product: Product | null; on
       <motion.section ref={modalRef} className="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.22 }}>
         <button ref={closeRef} type="button" className="modal-close icon-button" onClick={onClose} aria-label={t('menuClose')}><X size={20} /></button>
         <div className={`modal-product-art ${product.tone}`} aria-label={t('modalLabel')}>
-          <Canvas camera={{ position: [0, 0, 3.2], fov: 36 }} dpr={[1, 1.5]}>
-            <ambientLight intensity={1.3} />
-            <directionalLight position={[3, 4, 5]} intensity={2} color="#fff3d4" />
-            <pointLight position={[-2, 1, 2]} intensity={1.4} color="#2ee6a8" />
-            {product.image
-              ? <Suspense fallback={null}><ProductImageModel image={product.image} /></Suspense>
-              : <ProductModel />}
-            <OrbitControls enableZoom={false} minPolarAngle={1.1} maxPolarAngle={2.1} />
-          </Canvas>
+          {product.image
+            ? <img className="modal-product-image" src={product.image} alt={product.name[language]} decoding="async" />
+            : <span className="bottle-shape modal-bottle" aria-hidden="true"><i /><b>PD</b></span>}
         </div>
         <div className="modal-content">
           <span className={`access-badge ${product.accessLevel}`}>{t('accessVerify')}</span>
