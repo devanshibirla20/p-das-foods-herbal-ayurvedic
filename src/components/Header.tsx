@@ -20,7 +20,7 @@ export function Header() {
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#top" aria-label={t('eyebrow')}>
-            <span className="brand-mark" aria-hidden="true">P</span>
+            <img className="brand-logo" src="/images/brand-logo.jpeg" alt="P. Das Foods & Herbal Ayurvedic Sansthan" />
             <span><strong>P. Das Herbal</strong><small>{t('brandLocation')}</small></span>
           </a>
           <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label={t('navLabel')}>

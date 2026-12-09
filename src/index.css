@@ -55,7 +55,7 @@ button { font: inherit; }
 .site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(18px); transition: background .25s ease; }
 .header-inner { min-height: 76px; width: min(1240px, calc(100% - 48px)); margin: auto; display: flex; align-items: center; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font: 600 21px 'Cormorant Garamond', serif; }
+.brand-logo { width: 54px; height: 54px; object-fit: cover; border-radius: 50%; flex-shrink: 0; }
 .brand strong, .brand small { display: block; }
 .brand strong { font: 600 17px/1.1 'Cormorant Garamond', serif; letter-spacing: .025em; }
 .brand small { margin-top: 4px; color: var(--quiet); font-size: 8px; letter-spacing: .07em; text-transform: uppercase; }
