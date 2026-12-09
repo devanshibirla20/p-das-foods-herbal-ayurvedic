@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
+import type { OnProgressParameters, PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 
 const pdfPath = `${import.meta.env.BASE_URL}assets/price-list.pdf`
 
@@ -13,13 +13,14 @@ export function PriceListDocument() {
   const [document, setDocument] = useState<PDFDocumentProxy | null>(null)
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(0)
+  const [progress, setProgress] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     if (!shouldLoad) return
     let cancelled = false
-    let loadingTask: { promise: Promise<PDFDocumentProxy>; destroy: () => Promise<void> } | undefined
+    let loadingTask: PDFDocumentLoadingTask | undefined
     async function loadDocument() {
       try {
         const [pdfjs, worker] = await Promise.all([
@@ -29,8 +30,13 @@ export function PriceListDocument() {
         if (cancelled) return
         pdfjs.GlobalWorkerOptions.workerSrc = worker.default
         loadingTask = pdfjs.getDocument({ url: pdfPath })
+        loadingTask.onProgress = ({ loaded, total }: OnProgressParameters) => {
+          if (cancelled || !total) return
+          setProgress(Math.min(100, Math.round((loaded / total) * 100)))
+        }
         const pdf = await loadingTask.promise
         if (cancelled) return
+        setProgress(100)
         setDocument(pdf)
         setPageCount(pdf.numPages)
         setFailed(false)
@@ -99,13 +105,13 @@ export function PriceListDocument() {
         <button type="button" className="pdf-page-button" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || loading} aria-label={t('pdfPrevious')}>
           <ChevronLeft size={18} />
         </button>
-        <span aria-live="polite">{pageCount ? t('pdfPageIndicator', { current: page, total: pageCount }) : t('pdfLoading')}</span>
+        <span aria-live="polite">{pageCount ? t('pdfPageIndicator', { current: page, total: pageCount }) : null}</span>
         <button type="button" className="pdf-page-button" onClick={() => setPage((value) => Math.min(pageCount, value + 1))} disabled={!pageCount || page >= pageCount || loading} aria-label={t('pdfNext')}>
           <ChevronRight size={18} />
         </button>
       </div>
       <div className="pdf-canvas-wrap">
-        {loading && !failed && <p className="pdf-status" role="status">{t('pdfLoading')}</p>}
+        {loading && !failed && <p className="pdf-status" role="status">{progress === null ? t('pdfLoading') : t('pdfLoadingProgress', { progress })}</p>}
         {failed && <p className="pdf-status pdf-error" role="alert">{t('pdfError')}</p>}
         <canvas ref={canvasRef} className={failed ? 'pdf-canvas is-hidden' : 'pdf-canvas'} aria-label={t('pdfPageIndicator', { current: page, total: pageCount })} />
       </div>

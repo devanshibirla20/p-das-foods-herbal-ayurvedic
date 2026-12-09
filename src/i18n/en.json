@@ -92,6 +92,7 @@
   "pdfPreviewPrompt": "Load the page-by-page preview only if you need it. You can also open or download the PDF above.",
   "pdfLoadPreview": "Load interactive preview",
   "pdfLoading": "Loading price list…",
+  "pdfLoadingProgress": "Loading price list… {{progress}}%",
   "pdfError": "The price list could not be displayed. Use the open or download button to try the PDF directly.",
   "pdfPrevious": "Previous PDF page",
   "pdfNext": "Next PDF page",
